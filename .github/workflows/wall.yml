@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['siege/*.mjs', 'siege/lettering.json', '.github/workflows/wall.yml']
+    paths: ['siege/*.mjs', 'siege/lettering.json', 'siege/font.json', 'siege/rooms.json', '.github/workflows/wall.yml']
 
 permissions: {}
 
@@ -32,7 +32,8 @@ jobs:
           for try in 1 2 3 4; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
             node siege/wall.mjs
-            git add README.md castle-night.svg castle-day.svg siege/wall.json
+            node siege/rooms.mjs
+            git add rooms-*.svg README.md castle-night.svg castle-day.svg siege/wall.json
             git diff --cached --quiet && exit 0
             git commit -qm "Lay today's bricks"
             git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0

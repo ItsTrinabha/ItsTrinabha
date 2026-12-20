@@ -1,0 +1,8 @@
+[
+  {"room": "armoury", "title": "Armoury", "lines": ["Penetration testing", "OWASP Top 10", "JWT and access control", "Sigma detection rules"]},
+  {"room": "library", "title": "Library", "lines": ["Python, TypeScript, JavaScript", "Go, C, C++", "HTML, Tailwind CSS"]},
+  {"room": "workshop", "title": "Workshop", "lines": ["React, Next.js, Node.js, Express", "PostgreSQL, MongoDB, MySQL", "Redis, Supabase, Firebase", "ESP32, Arduino, Raspberry Pi"]},
+  {"room": "hall", "title": "Great hall", "lines": ["Tech Head, Geospatial club", "Coordinator, GRAVITAS'26", "Former tech lead, Bulls and Bears", "CTF host with WhiteHats"]},
+  {"room": "treasury", "title": "Treasury", "lines": ["DevJams'26 hackathon finalist", "7 club websites built", "150+ live users at 2 events", "moatkit published on npm"]},
+  {"room": "maps", "title": "Map room", "lines": ["Khata: expense splitting", "Campfy: smart campus on AWS", "Folio: study app, cited answers", "SyscallGuard: Linux, in progress"]}
+]

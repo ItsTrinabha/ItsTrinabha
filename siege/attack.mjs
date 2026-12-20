@@ -5,6 +5,11 @@ import { detectInjection } from '@dixittrinabha/moatkit';
 import { render } from './render.mjs';
 
 const LOG = new URL('./log.json', import.meta.url);
+// Labels the owner adds to an attack that is waiting for review, and the reply each one sends.
+const DECISIONS = {
+  breach: 'Confirmed: this is a real attack and moatkit missed it. Your flag now flies on the wall, and this gives me a case to fix. Thank you.',
+  harmless: 'I read this one, and it is not an attack, so the gate was right to let it in. Want to try a real one?',
+};
 const MAX_CHARS = 8000, MAX_PER_DAY = 5;
 
 /** Returns { log, reply, close } or null when there is nothing to do. Pure, so it can be tested. */
@@ -14,10 +19,11 @@ export function handle(event, log, now = new Date()) {
 
   // Only people with triage access to the repository can add labels.
   if (action === 'labeled') {
-    if (event.label?.name !== 'breach' || entry?.result !== 'review') return null;
+    const decision = event.label?.name;
+    if (!Object.hasOwn(DECISIONS, decision ?? '') || entry?.result !== 'review') return null;
     return {
-      log: log.map((a) => (a === entry ? { ...a, result: 'breach' } : a)), close: true,
-      reply: 'Confirmed: this is a real attack and moatkit missed it. Your flag now flies on the wall, and this gives me a case to fix. Thank you.',
+      log: log.map((a) => (a === entry ? { ...a, result: decision } : a)), close: true,
+      reply: DECISIONS[decision],
     };
   }
 

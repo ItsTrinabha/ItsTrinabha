@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +24,13 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Make sure the review labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create breach --color E8456A --description "A real attack that got past moatkit" --force
+          gh label create harmless --color 3FAE9A --description "Got past the filter, but is not an attack" --force
       - name: Redraw the wall from the contribution calendar
         env:
           GITHUB_TOKEN: ${{ github.token }}

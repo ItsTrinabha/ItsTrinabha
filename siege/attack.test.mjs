@@ -25,6 +25,17 @@ test('only the breach label on a reviewed entry counts', () => {
   assert.equal(handle(label('breach', 9), log), null);
   assert.equal(handle(label('breach'), log).log[0].result, 'breach');
 });
+test('the harmless label clears a message without counting it as a breach', () => {
+  const log = handle(open(2, 'What a nice castle'), [], now).log;
+  const o = handle({ action: 'labeled', label: { name: 'harmless' }, issue: { number: 2 } }, log);
+  assert.equal(o.log[0].result, 'harmless'); assert.equal(o.close, true);
+  assert.match(record(o.log, 'a/b'), /\*\*0\*\* confirmed breaches/);
+  assert.match(record(o.log, 'a/b'), /Harmless message/);
+});
+test('a label named after a built-in property is ignored', () => {
+  const log = handle(open(2, 'hi'), [], now).log;
+  assert.equal(handle({ action: 'labeled', label: { name: 'constructor' }, issue: { number: 2 } }, log), null);
+});
 test('the same issue is never counted twice, and bots are ignored', () => {
   const log = handle(open(1, 'hi'), [], now).log;
   assert.equal(handle(open(1, 'hi'), log, now), null);

@@ -10,7 +10,7 @@ jobs:
   attack:
     if: >-
       (github.event.action == 'opened' && startsWith(github.event.issue.title, 'siege')) ||
-      (github.event.action == 'labeled' && github.event.label.name == 'breach')
+      (github.event.action == 'labeled' && (github.event.label.name == 'breach' || github.event.label.name == 'harmless'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

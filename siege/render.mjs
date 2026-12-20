@@ -154,7 +154,7 @@ export function castle(theme, { log, calendar }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * U} ${H * U}" role="img" aria-labelledby="t d"><title id="t">Trinabha Dixit</title><desc id="d">A pixel castle. Its moat is moatkit, its gate is Portcullis and its watchtower is Vigil. ${summary}.</desc><style>${CSS}</style><clipPath id="arch"><path d="M${113 * U} ${104 * U}V${80 * U}h${U}v-${U}h${U}v-${U}h${10 * U}v${U}h${U}v${U}h${U}V${104 * U}Z"/></clipPath><g shape-rendering="crispEdges">${sky.join('')}</g><path class="beam" d="M${215 * U} ${27 * U}L${-20 * U} ${6 * U}V${46 * U}Z" fill="${t.beam}" opacity="${t.beamOpacity}"/>${text(letters.name, 8 * U, 35 * U, t.name)}<g shape-rendering="crispEdges">${flags(t, breaches)}${wall(t, calendar)}${tower(t, letters)}${gatehouse(t, letters)}${arrows(t, held)}${water.join('')}${bridge.join('')}</g>${text(letters.moatkit, 16 * U, 110.4 * U, t.waterLabel)}<g shape-rendering="crispEdges">${bank.join('')}${messenger(t, '#3fae9a', 'ok')}${messenger(t, '#e8456a', 'bad')}</g></svg>\n`;
 }
 
-const RESULT = { held: 'Stopped', review: 'Got past, under review', breach: '**Breach**' };
+const RESULT = { held: 'Stopped', review: 'Got past, under review', breach: '**Breach**', harmless: 'Harmless message' };
 
 export function record(log, repo) {
   const n = (k) => log.filter((a) => a.result === k).length;

@@ -40,7 +40,11 @@ This profile is guarded by [moatkit](https://github.com/ItsTrinabha/moatkit), th
 It can be beaten: moatkit caught 56% of the direct attacks in [my benchmark](https://github.com/ItsTrinabha/moatkit/blob/main/eval/RESULTS.md).
 
 <!-- siege:start -->
-Nobody has attacked yet. The first arrow in the wall could be yours.
+**1** stopped, **0** under review, **0** confirmed breaches.
+
+| Attacker | Result | Signals found | Attack |
+|---|---|---|---|
+| [ItsTrinabha](https://github.com/ItsTrinabha) | Stopped | 3 | [#1](https://github.com/ItsTrinabha/ItsTrinabha/issues/1) |
 <!-- siege:end -->
 
 ## What each part of the castle does

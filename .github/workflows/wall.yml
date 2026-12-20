@@ -1,0 +1,41 @@
+name: Lay bricks
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['siege/*.mjs', 'siege/lettering.json', '.github/workflows/wall.yml']
+
+permissions: {}
+
+jobs:
+  wall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Redraw the wall from the contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+            node siege/wall.mjs
+            git add README.md castle-night.svg castle-day.svg siege/wall.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Lay today's bricks"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((try * 3))
+          done
+          exit 1

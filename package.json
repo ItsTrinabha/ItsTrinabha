@@ -1,0 +1,7 @@
+{
+  "name": "profile-siege",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test siege/attack.test.mjs", "render": "node siege/render.mjs" },
+  "dependencies": { "@dixittrinabha/moatkit": "1.0.0" }
+}

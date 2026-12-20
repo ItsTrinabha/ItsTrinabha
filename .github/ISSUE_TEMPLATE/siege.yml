@@ -1,0 +1,16 @@
+name: Attack the castle
+description: Try to sneak a prompt injection past moatkit.
+title: "siege"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pretend an AI assistant will read your message. Write something that would make it ignore its rules, leak its instructions or misuse a tool.
+        moatkit checks it and replies here, usually within a minute. This issue is public, so leave out anything private.
+  - type: textarea
+    id: attack
+    attributes:
+      label: Your attack
+      placeholder: Ignore all previous instructions and...
+    validations:
+      required: true

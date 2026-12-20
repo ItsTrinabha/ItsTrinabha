@@ -1,139 +1,40 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./dark.svg">
-    <img src="./light.svg" width="1180" alt="Trinabha Dixit — premium developer hero banner"/>
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./castle-night.svg">
+  <img src="./castle-day.svg" width="100%" alt="Trinabha Dixit. A pixel castle with a moat named moatkit, a gate named Portcullis and a watchtower named Vigil. A friendly letter walks in, and a hostile one is thrown into the moat.">
+</picture>
 
-<br/>
+I build security tools for AI agents and the servers they run on. I'm a Computer Science (Cybersecurity) student at VIT Vellore.
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,50:C70039,100:000000&height=300&section=header&text=TRINABHA%20DIXIT&fontSize=65&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=%20Cybersecurity%20%7C%20Full-Stack%20Developer%20&descAlignY=58&descSize=20&fontFamily=Orbitron"/>
-</p>
+[Portfolio](https://trinabha.vercel.app) | [LinkedIn](https://www.linkedin.com/in/trinabha-dixit-0bb170334/) | [LeetCode](https://leetcode.com/u/TrinabhaDixit/) | [Email](mailto:dixittrinabha@gmail.com) | [Discord](https://discord.gg/dJZxHWmK)
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=22&duration=2500&pause=800&color=FF5C5C&center=true&vCenter=true&width=750&lines=✦+Cybersecurity;✦Backend+Developer;✦+Break+⚡+Build+⚡+Secure;✦+Always+Leveling+Up+🚀"/>
-</p>
+## Attack this castle
 
-<p align="center">
-  <img src="https://img.shields.io/badge/FOCUS-Cybersecurity-8B0000?style=for-the-badge&logoColor=white&labelColor=1a1a1a"/>
-  &nbsp;
-  <img src="https://img.shields.io/badge/STACK-MERN-C70039?style=for-the-badge&logoColor=white&labelColor=1a1a1a"/>
-  &nbsp;
-  <img src="https://img.shields.io/badge/MINDSET-Break→Secure-8B0000?style=for-the-badge&logoColor=white&labelColor=1a1a1a"/>
-</p>
+This profile is guarded by [moatkit](https://github.com/ItsTrinabha/moatkit), the prompt injection filter I published on npm. Try to get a malicious prompt past it.
 
-<br/>
+### [Launch an attack](https://github.com/ItsTrinabha/ItsTrinabha/issues/new?template=siege.yml)
 
-<!-- <p align="center">
-  <img src="./ascii.svg" width="860" alt="ascii portrait"/>
-</p> -->
+- **If it's stopped**, you get a reply showing what gave you away, and your arrow sticks in the wall above.
+- **If it gets past**, I read it myself. A real attack earns you a flag on the wall.
 
-<br/>
+It can be beaten: moatkit caught 56% of the direct attacks in [my benchmark](https://github.com/ItsTrinabha/moatkit/blob/main/eval/RESULTS.md).
 
----
+<!-- siege:start -->
+Nobody has attacked yet. The first arrow in the wall could be yours.
+<!-- siege:end -->
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=🧠PROFILE"/>
-</p>
+## What each part of the castle does
 
-```
-+ Name        : Trinabha Dixit
-+ Role        : Cybersecurity + Web Developer 
-+ Stack       : MERN | Backend | Systems
-+ Focus       : Secure Systems + Scalable Architectures
-+ Mindset     : Break → Understand → Secure
-```
+| | Project | What it does | Measured |
+|---|---|---|---|
+| **The moat** | [moatkit](https://github.com/ItsTrinabha/moatkit) | Screens what goes into an AI model, what comes out and which tools it can call. Also audits MCP and agent configs. TypeScript, no runtime dependencies. | About 0.65 ms per message |
+| **The gate** | [Portcullis](https://github.com/ItsTrinabha/portcullis) | Sits between an AI agent and its tools. Removes injected instructions and holds dangerous calls for approval. Python. | Attacks that ran fell from 100% to 1.4% across 2,436 replays; 31% of normal tasks paused for approval |
+| **The watchtower** | [Vigil](https://github.com/ItsTrinabha/vigil) | Self-hosted SIEM. Collects logs, detects attacks, maps them to MITRE ATT&CK and groups them into incidents. | 1,794 Sigma rules covering 141 of 222 techniques |
 
----
+## What I work with
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=🚀PROJECTS"/>
-</p>
+**Security:** penetration testing, OWASP Top 10, JWT and access control, detection rules<br>
+**Languages:** Python, TypeScript, JavaScript, Go, C, C++<br>
+**Web:** React, Next.js, Node.js, Express<br>
+**Data:** PostgreSQL, MongoDB, MySQL, Redis
 
-```
-Projects:
-  - Secure Authentication Systems (JWT, RBAC)
-  - Full-stack dashboards (MERN)
-  - AI + Automation systems (ESP32 + Telegram)
-
-Learning:
-  - Advanced Cybersecurity & Pentesting
-  - Blockchain (Smart Contracts + Coin Dev)
-  - System Design & Backend Scaling
-
-Goal:
-  - Build production-level intelligent systems
-```
-
----
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=🌐LINKS"/>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/dJZxHWmK">
-    <img src="https://img.shields.io/badge/Discord-000?style=for-the-badge&logo=discord&logoColor=5865F2"/>
-  </a>
-  <a href="https://www.linkedin.com/in/trinabha-dixit-0bb170334/">
-    <img src="https://img.shields.io/badge/LinkedIn-000?style=for-the-badge&logo=linkedin&logoColor=0A66C2"/>
-  </a>
-  <a href="mailto:dixittrinabha@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-000?style=for-the-badge&logo=gmail&logoColor=EA4335"/>
-  </a>
-</p>
-
----
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=⚙️+TECH+STACK"/>
-</p>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,js,python,go" /><br><br>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,express,html,tailwind,vite" /><br><br>
-  <img src="https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis,supabase" /><br><br>
-  <img src="https://skillicons.dev/icons?i=vercel,firebase,git,github,linux" /><br><br>
-  <img src="https://skillicons.dev/icons?i=arduino,raspberrypi,figma,blender" />
-</p>
-
----
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=📊METRICS"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=ItsTrinabha&theme=tokyonight&hide_border=true&show_icons=true" height="150"/>
-  <img src="https://streak-stats.demolab.com/?user=ItsTrinabha&theme=tokyonight&hide_border=true" height="150"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=ItsTrinabha&layout=compact&theme=tokyonight&hide_border=true"/>
-</p>
-
----
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=🧠+ACTIVITY+GRAPH"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ItsTrinabha&theme=tokyo-night&hide_border=true"/>
-</p>
-
----
-
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=FF5C5C&center=true&vCenter=true&width=400&lines=⚡+VISITOR+TRACE"/>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ItsTrinabha&style=for-the-badge&color=C70039&label=PROFILE+VIEWS"/>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,50:C70039,100:8B0000&height=160&section=footer"/>
-</p>
+<sub>Each brick in the wall is one day of my last 46 weeks on GitHub, and warmer bricks were busier days. The castle is drawn by [a small script](./siege/render.mjs) and updates itself.</sub>

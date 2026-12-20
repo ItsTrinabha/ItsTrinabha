@@ -1,0 +1,48 @@
+name: Siege
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+
+jobs:
+  attack:
+    if: >-
+      (github.event.action == 'opened' && startsWith(github.event.issue.title, 'siege')) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'breach')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      # The issue text is read from the event file by the script. It never appears in this shell.
+      - name: Check the attack and update the castle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5 6; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+            node siege/attack.mjs
+            git add README.md castle-night.svg castle-day.svg siege/log.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Siege: update the castle"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((try * 3))
+          done
+          exit 1
+      - name: Reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          [ -f "$RUNNER_TEMP/reply.md" ] || exit 0
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/reply.md"
+          if [ -f "$RUNNER_TEMP/close" ]; then gh issue close "$ISSUE"; fi

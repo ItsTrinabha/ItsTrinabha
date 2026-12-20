@@ -5,7 +5,7 @@
 
 I build security tools for AI agents and the servers they run on. I'm a Computer Science (Cybersecurity) student at VIT Vellore.
 
-[Portfolio](https://trinabha.vercel.app) | [LinkedIn](https://www.linkedin.com/in/trinabha-dixit-0bb170334/) | [Email](mailto:dixittrinabha@gmail.com) | [Discord](https://discord.gg/dJZxHWmK)
+[Portfolio](https://trinabha.vercel.app) | [LinkedIn](https://www.linkedin.com/in/trinabha-dixit-0bb170334/) | [Email](mailto:dixittrinabha@gmail.com) | Discord: `alfredofettucine.`
 
 ## Inside the castle
 
